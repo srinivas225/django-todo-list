@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Category - {{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirm Delete
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+
+                <p>Are you sure you want to delete the following category?</p>
+                
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="d-flex align-items-center">
+                            <span class="category-color me-2" style="background-color: {{ category.color }};"></span>
+                            {{ category.name }}
+                        </h5>
+                        {% if category.description %}
+                            <p class="text-muted">{{ category.description }}</p>
+                        {% endif %}
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary">{{ category.todo_count }} todo{{ category.todo_count|pluralize }}</span>
+                            <small class="text-muted">
+                                Created {{ category.created_at|timesince }} ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                {% if category.todo_count > 0 %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> This category has {{ category.todo_count }} todo{{ category.todo_count|pluralize }}. 
+                        Deleting this category will remove the category from all associated todos, but the todos themselves will not be deleted.
+                    </div>
+                {% endif %}
+
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'todos:category_list' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-1"></i>Delete Category
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

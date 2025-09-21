@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} - Categories{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-{% if category %}edit{% else %}plus{% endif %} me-2"></i>{{ title }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger">
+                                {% for error in form.name.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.color.label_tag }}
+                        <div class="input-group">
+                            {{ form.color }}
+                            <span class="input-group-text" id="colorPreview" style="background-color: {{ form.color.value|default:'#007bff' }};"></span>
+                        </div>
+                        {% if form.color.errors %}
+                            <div class="text-danger">
+                                {% for error in form.color.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="text-danger">
+                                {% for error in form.description.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Optional description for this category.
+                        </small>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'todos:category_list' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Back to Categories
+                        </a>
+                        <div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>
+                                {% if category %}Update Category{% else %}Create Category{% endif %}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Help
+                </h5>
+            </div>
+            <div class="card-body">
+                <h6>Category Colors:</h6>
+                <p>Choose a color to help visually identify this category. The color will be displayed as a small circle next to the category name in todo lists.</p>
+                
+                <h6>Popular Color Suggestions:</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge" style="background-color: #007bff;">#007bff</span>
+                    <span class="badge" style="background-color: #28a745;">#28a745</span>
+                    <span class="badge" style="background-color: #dc3545;">#dc3545</span>
+                    <span class="badge" style="background-color: #ffc107; color: #000;">#ffc107</span>
+                    <span class="badge" style="background-color: #17a2b8;">#17a2b8</span>
+                    <span class="badge" style="background-color: #6f42c1;">#6f42c1</span>
+                    <span class="badge" style="background-color: #fd7e14;">#fd7e14</span>
+                    <span class="badge" style="background-color: #20c997;">#20c997</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const colorInput = document.getElementById('id_color');
+    const colorPreview = document.getElementById('colorPreview');
+    
+    if (colorInput && colorPreview) {
+        colorInput.addEventListener('input', function() {
+            colorPreview.style.backgroundColor = this.value;
+        });
+    }
+});
+</script>
+{% endblock %}
